@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Hero from "@/components/Hero";
 
 const services = [
   {
@@ -87,45 +88,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-sky-400 via-blue-700 to-blue-950 text-white py-28 md:py-36 px-6">
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 w-72 h-72 bg-yellow-300/70 rounded-full blur-3xl" />
-        <div className="absolute -top-40 -right-40 w-[32rem] h-[32rem] bg-blue-600/20 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-10 w-72 h-72 bg-yellow-400/10 rounded-full blur-3xl" />
-        <div className="relative max-w-4xl mx-auto text-center">
-          <p className="text-yellow-400 text-sm font-bold tracking-widest mb-5">
-            SYSTEM DEVELOPMENT
-          </p>
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6 tracking-tight">
-            技術で、ビジネスを前進させる。
-          </h1>
-          <p className="text-lg text-blue-50/95 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Louviaは、システム開発を中心に、SES・Webサイト制作を通じて
-            お客様の課題を技術の力で解決します。AIを活用したスピーディーな開発が強みです。
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-bold px-8 py-3 rounded-md transition-colors"
-            >
-              お問い合わせ
-            </Link>
-            <Link
-              href="/services"
-              className="bg-white/5 hover:bg-white/10 text-white font-medium px-8 py-3 rounded-md border border-white/30 transition-colors"
-            >
-              サービスを見る
-            </Link>
-          </div>
-        </div>
-        <svg
-          className="absolute bottom-0 left-0 w-full text-white"
-          viewBox="0 0 1440 60"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path fill="currentColor" d="M0,32 C360,72 1080,-8 1440,32 L1440,60 L0,60 Z" />
-        </svg>
-      </section>
+      <Hero />
 
       {/* Mission */}
       <section className="py-20 px-6">
