@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Louvia コーポレートサイト
 
-## Getting Started
+Louvia（システム開発・SES・Webサイト制作）のコーポレートサイトです。Next.js (App Router) + TypeScript + Tailwind CSS v4 で構築しています。
 
-First, run the development server:
+## セットアップ
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+お問い合わせフォームのメール送信には [Resend](https://resend.com) を使用しています。`.env.example` を参考に `.env.local` を作成し、必要な値を設定してください。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 変数名 | 説明 |
+| --- | --- |
+| `RESEND_API_KEY` | Resendダッシュボードで発行するAPIキー |
+| `RESEND_FROM_EMAIL` | 送信元アドレス。ドメイン未認証の間は空欄でOK（`onboarding@resend.dev` から送信されます） |
 
-## Learn More
+## コマンド
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev      # 開発サーバー起動 (http://localhost:3000)
+npm run build    # 本番ビルド
+npm run start    # 本番サーバー起動
+npm run lint     # ESLint チェック
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ページ構成
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` — トップページ
+- `/about` — 会社紹介（理念・会社概要・代表メッセージ）
+- `/services` — サービス詳細
+- `/contact` — お問い合わせフォーム（Resend経由でメール送信）
+- `/privacy` — プライバシーポリシー
 
-## Deploy on Vercel
+詳細なアーキテクチャは [CLAUDE.md](./CLAUDE.md) を参照してください。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## デプロイ
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Vercel](https://vercel.com) へのデプロイを想定しています。デプロイ先の環境変数にも `RESEND_API_KEY` / `RESEND_FROM_EMAIL` の設定が必要です。

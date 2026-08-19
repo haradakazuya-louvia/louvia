@@ -28,10 +28,10 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className={`text-sm font-medium transition-colors ${
+              className={`text-sm font-medium transition-colors border-b-2 pb-0.5 ${
                 pathname === item.href
-                  ? "text-blue-600"
-                  : "text-gray-600 hover:text-blue-600"
+                  ? "text-blue-600 border-yellow-400"
+                  : "text-slate-600 hover:text-blue-600 border-transparent"
               }`}
             >
               {item.label}
