@@ -17,7 +17,7 @@ type Props = {
 
 /**
  * 下層ページ共通のダークヘッダー。
- * トップページのヒーローと同じ「slate-950 + ビル群のシルエット + ブルーのライト」の語彙を、
+ * トップページのヒーローと同じ「bp-navy + ビル群のシルエット + ブルーのライト」の語彙を、
  * マウント時のステージングアニメーションとスクロールパララックス付きで適用する。
  */
 export default function PageHero({
@@ -61,7 +61,7 @@ export default function PageHero({
     } ${extra}`;
 
   return (
-    <section className="relative isolate overflow-hidden bg-slate-950 text-white">
+    <section className="relative isolate overflow-hidden bg-bp-navy text-white">
       <SkylineBackdrop variant="top" offset={p} />
 
       {/* 斜めのハイライト */}
@@ -77,19 +77,19 @@ export default function PageHero({
       >
         <div
           className={enterClass(
-            "inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 backdrop-blur-sm",
+            "inline-flex items-center gap-2.5 border border-bp-cyan/30 bg-bp-navy-panel/70 px-4 py-1.5",
           )}
           style={{ transitionDelay: "0ms" }}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
-          <span className="text-[11px] font-bold tracking-[0.2em] text-blue-100">
+          <span className="h-1.5 w-1.5 bg-bp-mark" />
+          <span className="font-mono text-[11px] tracking-[0.2em] text-bp-cyan">
             {eyebrow}
           </span>
         </div>
 
         <h1
           className={enterClass(
-            "mt-7 text-3xl font-bold leading-[1.15] tracking-tight md:text-5xl",
+            "mt-7 font-display text-3xl font-black leading-[1.15] tracking-tight md:text-5xl",
           )}
           style={{ transitionDelay: "90ms" }}
         >
@@ -112,7 +112,7 @@ export default function PageHero({
             {tags.map((t, i) => (
               <span
                 key={t}
-                className={`rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-slate-200 transition-all duration-700 ease-out ${
+                className={`border border-bp-cyan/30 px-4 py-1.5 font-mono text-xs text-slate-200 transition-all duration-700 ease-out ${
                   mounted || reduced
                     ? "translate-y-0 opacity-100"
                     : "translate-y-2 opacity-0"
@@ -129,7 +129,7 @@ export default function PageHero({
       {fadeBottom && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-bp-paper"
         />
       )}
     </section>

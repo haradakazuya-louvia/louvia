@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import { CornerTicks, TitleBlockCTA } from "@/components/Blueprint";
 
 export const metadata: Metadata = {
   title: "サービス",
@@ -89,15 +89,16 @@ export default function ServicesPage() {
 
       {/* Services */}
       <section className="py-24 px-6">
-        <div className="max-w-5xl mx-auto flex flex-col gap-10">
+        <div className="max-w-5xl mx-auto flex flex-col gap-8">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 80}>
-              <article className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-8 md:p-10 shadow-sm transition-all hover:border-yellow-400 hover:shadow-xl hover:shadow-slate-200/60">
+              <article className="group relative overflow-hidden border border-bp-ink/15 bg-bp-paper p-8 md:p-10 transition-colors hover:border-bp-mark">
                 {/* 左端のアクセント */}
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-yellow-400 transition-transform duration-500 group-hover:scale-y-100"
+                  className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-bp-mark transition-transform duration-500 group-hover:scale-y-100"
                 />
+                <CornerTicks />
 
                 <div className="grid gap-10 md:grid-cols-12 md:items-center">
                   {/* テキスト */}
@@ -105,19 +106,19 @@ export default function ServicesPage() {
                     className={`md:col-span-7 ${i % 2 === 1 ? "md:order-2" : ""}`}
                   >
                     <div className="flex items-center gap-4 mb-5">
-                      <span className="text-3xl font-bold leading-none text-blue-100">
+                      <span className="font-mono text-3xl font-medium leading-none text-bp-mark">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="h-10 w-10 text-blue-600">{s.icon}</span>
+                      <span className="h-10 w-10 text-bp-cyan">{s.icon}</span>
                     </div>
 
-                    <p className="text-[11px] font-bold tracking-[0.2em] text-blue-600 mb-2">
+                    <p className="font-mono text-[11px] tracking-[0.2em] text-bp-ink/55 mb-2">
                       {s.subtitle.toUpperCase()}
                     </p>
-                    <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">
+                    <h2 className="font-display text-2xl font-black text-bp-ink mb-4 tracking-tight">
                       {s.title}
                     </h2>
-                    <p className="text-slate-600 text-sm leading-[1.9] mb-7">
+                    <p className="text-bp-ink/75 text-sm leading-[1.9] mb-7">
                       {s.description}
                     </p>
 
@@ -125,10 +126,9 @@ export default function ServicesPage() {
                       {s.points.map((p) => (
                         <li
                           key={p}
-                          className="flex items-start gap-2.5 rounded-lg bg-gray-50 px-3.5 py-2.5 text-sm text-slate-700"
+                          className="flex items-start gap-2.5 border border-bp-ink/10 bg-white/60 px-3.5 py-2.5 text-sm text-bp-ink/85"
                         >
-                          <span className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white">
-                            ✓
+                          <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 border-l-2 border-t-2 border-bp-mark">
                           </span>
                           {p}
                         </li>
@@ -141,10 +141,7 @@ export default function ServicesPage() {
                     className={`md:col-span-5 ${i % 2 === 1 ? "md:order-1" : ""}`}
                   >
                     <div className="relative mx-auto max-w-[16rem] md:max-w-none">
-                      <div
-                        aria-hidden="true"
-                        className="absolute -inset-5 -z-10 rounded-[2rem] bg-blue-500/10 blur-2xl"
-                      />
+                      <div className="border border-bp-ink/15 bg-white/60 p-6">
                       <Image
                         src={s.image.src}
                         alt={`${s.title}のイメージイラスト`}
@@ -154,6 +151,7 @@ export default function ServicesPage() {
                         className="h-auto w-full transition-transform duration-500 group-hover:-translate-y-1"
                         style={illustrationTint}
                       />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -164,23 +162,15 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-yellow-400 text-blue-950 py-16 px-6 text-center">
-        <Reveal>
-          <h2 className="text-xl md:text-2xl font-bold mb-4">
-            ご相談・お見積りは無料です
-          </h2>
-          <p className="text-blue-950/80 text-sm mb-8">
-            まずはどんな小さなことでもお気軽にお問い合わせください。
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 bg-blue-950 text-white font-bold px-8 py-3.5 rounded-md hover:bg-blue-900 transition-colors"
-          >
-            お問い合わせ
-            <span aria-hidden="true">→</span>
-          </Link>
-        </Reveal>
-      </section>
+      <TitleBlockCTA
+        title="ご相談・お見積りは無料です"
+        description="まずはどんな小さなことでもお気軽にお問い合わせください。"
+        cells={[
+          { label: "PROJECT", value: "システム開発 / SES / Web制作" },
+          { label: "SCALE", value: "小規模 〜 中規模" },
+          { label: "STATUS", value: "新規のご相談 受付中" },
+        ]}
+      />
     </>
   );
 }

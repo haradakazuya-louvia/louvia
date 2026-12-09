@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import PageHero from "@/components/PageHero";
 import { submitContactForm } from "./actions";
 
 export default function ContactPage() {
@@ -50,20 +51,17 @@ export default function ContactPage() {
   return (
     <>
       {/* Page header */}
-      <section className="bg-blue-950 text-white py-16 px-6 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold">お問い合わせ</h1>
-        <p className="text-yellow-400 mt-3 text-sm font-medium">Contact</p>
-      </section>
+      <PageHero eyebrow="CONTACT" title="お問い合わせ" />
 
       <section className="py-20 px-6">
         <div className="max-w-2xl mx-auto">
           {submitted ? (
             <div className="text-center py-16">
-              <div className="text-5xl mb-6">✅</div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4">
+              <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center border border-bp-mark font-mono text-2xl text-bp-mark">✓</div>
+              <h2 className="font-display text-2xl font-black text-bp-ink mb-4">
                 お問い合わせありがとうございます
               </h2>
-              <p className="text-slate-600 text-sm leading-relaxed">
+              <p className="text-bp-ink/75 text-sm leading-relaxed">
                 内容を確認の上、担当者よりご連絡いたします。
                 <br />
                 しばらくお待ちください。
@@ -81,7 +79,7 @@ export default function ContactPage() {
                 className="w-full max-w-[220px] mx-auto mb-8 h-auto"
                 style={{ ["--primary-svg-color" as string]: "#2563eb" } as React.CSSProperties}
               />
-              <p className="text-slate-600 text-sm text-center mb-10 leading-relaxed">
+              <p className="text-bp-ink/75 text-sm text-center mb-10 leading-relaxed">
                 システム開発・SES・Webサイト制作に関するご相談や、
                 <br />
                 お見積り依頼など、お気軽にお問い合わせください。
@@ -101,8 +99,8 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
-                    お名前 <span className="text-red-500">*</span>
+                  <label className="block font-mono text-xs tracking-wider text-bp-ink/70 mb-1.5">
+                    お名前 <span className="text-bp-mark">*</span>
                   </label>
                   <input
                     type="text"
@@ -112,12 +110,12 @@ export default function ContactPage() {
                     value={form.name}
                     onChange={handleChange}
                     placeholder="山田 太郎"
-                    className="w-full border border-gray-300 rounded-md px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border border-bp-ink/25 bg-white rounded-[3px] px-4 py-2.5 text-sm text-bp-ink focus:outline-none focus:border-bp-cyan focus:ring-2 focus:ring-bp-cyan/40"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                  <label className="block font-mono text-xs tracking-wider text-bp-ink/70 mb-1.5">
                     会社名・屋号
                   </label>
                   <input
@@ -127,13 +125,13 @@ export default function ContactPage() {
                     value={form.company}
                     onChange={handleChange}
                     placeholder="株式会社〇〇"
-                    className="w-full border border-gray-300 rounded-md px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border border-bp-ink/25 bg-white rounded-[3px] px-4 py-2.5 text-sm text-bp-ink focus:outline-none focus:border-bp-cyan focus:ring-2 focus:ring-bp-cyan/40"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
-                    メールアドレス <span className="text-red-500">*</span>
+                  <label className="block font-mono text-xs tracking-wider text-bp-ink/70 mb-1.5">
+                    メールアドレス <span className="text-bp-mark">*</span>
                   </label>
                   <input
                     type="email"
@@ -143,19 +141,19 @@ export default function ContactPage() {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="example@example.com"
-                    className="w-full border border-gray-300 rounded-md px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border border-bp-ink/25 bg-white rounded-[3px] px-4 py-2.5 text-sm text-bp-ink focus:outline-none focus:border-bp-cyan focus:ring-2 focus:ring-bp-cyan/40"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                  <label className="block font-mono text-xs tracking-wider text-bp-ink/70 mb-1.5">
                     お問い合わせ種別
                   </label>
                   <select
                     name="type"
                     value={form.type}
                     onChange={handleChange}
-                    className="w-full border border-gray-300 rounded-md px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full border border-bp-ink/25 bg-white rounded-[3px] px-4 py-2.5 text-sm text-bp-ink focus:outline-none focus:border-bp-cyan focus:ring-2 focus:ring-bp-cyan/40 bg-white"
                   >
                     <option value="">選択してください</option>
                     <option value="system">システム開発のご依頼</option>
@@ -166,8 +164,8 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
-                    お問い合わせ内容 <span className="text-red-500">*</span>
+                  <label className="block font-mono text-xs tracking-wider text-bp-ink/70 mb-1.5">
+                    お問い合わせ内容 <span className="text-bp-mark">*</span>
                   </label>
                   <textarea
                     name="message"
@@ -177,20 +175,20 @@ export default function ContactPage() {
                     onChange={handleChange}
                     rows={6}
                     placeholder="ご相談内容をご記入ください"
-                    className="w-full border border-gray-300 rounded-md px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                    className="w-full border border-bp-ink/25 bg-white rounded-[3px] px-4 py-2.5 text-sm text-bp-ink focus:outline-none focus:border-bp-cyan focus:ring-2 focus:ring-bp-cyan/40 resize-none"
                   />
                 </div>
 
-                <label className="flex items-start gap-2 text-sm text-slate-700">
+                <label className="flex items-start gap-2 text-sm text-bp-ink/80">
                   <input
                     type="checkbox"
                     required
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 flex-shrink-0 accent-blue-600"
+                    className="mt-0.5 h-4 w-4 flex-shrink-0 accent-[#0a2540]"
                   />
                   <span>
-                    <Link href="/privacy" target="_blank" className="text-blue-600 hover:underline">
+                    <Link href="/privacy" target="_blank" className="text-bp-mark underline-offset-4 hover:underline">
                       プライバシーポリシー
                     </Link>
                     に同意の上、送信する
@@ -198,7 +196,7 @@ export default function ContactPage() {
                 </label>
 
                 {error && (
-                  <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-md px-4 py-3">
+                  <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-[3px] px-4 py-3">
                     {error}
                   </p>
                 )}
@@ -206,7 +204,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitting || !agreed}
-                  className="w-full bg-blue-600 text-white font-bold py-3 rounded-md hover:bg-blue-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full bg-bp-navy text-white font-bold py-3 rounded-[3px] hover:bg-bp-mark hover:text-bp-navy transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {submitting ? "送信中..." : "送信する"}
                 </button>

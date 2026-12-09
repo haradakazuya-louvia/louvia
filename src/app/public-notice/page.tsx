@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "電子公告",
@@ -9,21 +10,18 @@ export const metadata: Metadata = {
 export default function PublicNoticePage() {
   return (
     <>
-      <section className="bg-blue-950 text-white py-16 px-6 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold">電子公告</h1>
-        <p className="text-yellow-400 mt-3 text-sm font-medium">Public Notice</p>
-      </section>
+      <PageHero eyebrow="PUBLIC NOTICE" title="電子公告" />
 
       <section className="py-20 px-6">
         <div className="max-w-2xl mx-auto flex flex-col gap-10">
-          <p className="text-slate-600 text-sm leading-relaxed">
+          <p className="text-bp-ink/75 text-sm leading-[1.9]">
             Louvia株式会社
             <br />
             代表取締役　原田 和弥
           </p>
           <div>
-            <h2 className="text-lg font-bold text-slate-900 mb-3">決算公告</h2>
-            <p className="text-slate-600 text-sm leading-relaxed">
+            <h2 className="font-display text-lg font-bold text-bp-ink mb-3 border-l-2 border-bp-mark pl-3">決算公告</h2>
+            <p className="text-bp-ink/75 text-sm leading-[1.9]">
               現在、掲載すべき決算公告はありません。
               決算確定後、会社法に基づき、こちらのページに掲載いたします。
             </p>

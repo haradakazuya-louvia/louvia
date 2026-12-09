@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
@@ -51,20 +52,17 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <section className="bg-blue-950 text-white py-16 px-6 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold">プライバシーポリシー</h1>
-        <p className="text-yellow-400 mt-3 text-sm font-medium">Privacy Policy</p>
-      </section>
+      <PageHero eyebrow="PRIVACY POLICY" title="プライバシーポリシー" />
 
       <section className="py-20 px-6">
         <div className="max-w-2xl mx-auto flex flex-col gap-10">
-          <p className="text-slate-600 text-sm leading-relaxed">
+          <p className="font-mono text-bp-ink/60 text-xs leading-relaxed">
             制定日：2026年8月19日
           </p>
           {sections.map((s) => (
             <div key={s.title}>
-              <h2 className="text-lg font-bold text-slate-900 mb-3">{s.title}</h2>
-              <p className="text-slate-600 text-sm leading-relaxed whitespace-pre-line">
+              <h2 className="font-display text-lg font-bold text-bp-ink mb-3 border-l-2 border-bp-mark pl-3">{s.title}</h2>
+              <p className="text-bp-ink/75 text-sm leading-[1.9] whitespace-pre-line">
                 {s.body}
               </p>
             </div>

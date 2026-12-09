@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f0e7;
+  --foreground: #1b2a38;
 
   /* ブループリント（設計図）パレット */
   --bp-navy: #0a2540; /* 図面の地（濃紺） */
