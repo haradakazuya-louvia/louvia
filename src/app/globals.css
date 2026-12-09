@@ -3,16 +3,48 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* ブループリント（設計図）パレット */
+  --bp-navy: #0a2540; /* 図面の地（濃紺） */
+  --bp-navy-panel: #0e2c4c; /* 面（やや明るい紺） */
+  --bp-cyan: #7fb4d8; /* 製図線・シアン */
+  --bp-cyan-soft: rgba(127, 180, 216, 0.4);
+  --bp-paper: #f3f0e7; /* 図面用紙（オフホワイト） */
+  --bp-ink: #1b2a38; /* 用紙上の文字色 */
+  --bp-mark: #e8934a; /* 注記のマーカー（差し色・1点使い） */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-noto-sans-jp);
+  --font-sans: var(--font-noto-sans-jp), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-zen-kaku), var(--font-noto-sans-jp), sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --color-bp-navy: var(--bp-navy);
+  --color-bp-navy-panel: var(--bp-navy-panel);
+  --color-bp-cyan: var(--bp-cyan);
+  --color-bp-paper: var(--bp-paper);
+  --color-bp-ink: var(--bp-ink);
+  --color-bp-mark: var(--bp-mark);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-noto-sans-jp), Arial, Helvetica, sans-serif;
+}
+
+/* スクロールで引かれる引き出し線・寸法線 */
+@keyframes bp-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-draw-on-view {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
 }

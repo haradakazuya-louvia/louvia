@@ -6,7 +6,7 @@ const services = [
   {
     title: "システム開発",
     description:
-      "業務系システムやWebアプリケーションの設計・開発。上流から下流まで一貫して対応します。",
+      "業務系システムやWebアプリケーションの設計・開発。要件定義からリリース後の運用まで、まるごとお任せいただけます。",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <rect x="3" y="4" width="18" height="13" rx="1.5" />
@@ -49,7 +49,7 @@ const works = [
 ];
 
 const strengths = [
-  { label: "一貫対応", value: "要件定義から設計・開発・運用まで、上流から下流までワンストップで対応" },
+  { label: "まるごと対応", value: "要件定義から設計・開発・運用まで、ひとつの窓口でお任せいただけます" },
   { label: "柔軟な体制", value: "小規模から中規模のプロジェクトまで、必要な体制で柔軟にご支援" },
   { label: "PL・PM案件", value: "プロジェクトリーダー・マネージャーとしての参画も歓迎します" },
   { label: "AI活用開発", value: "AIコーディングツールを積極的に活用し、開発スピードと品質を両立" },
@@ -84,70 +84,123 @@ const process = [
 
 const illustrationTint = { ["--primary-svg-color" as string]: "#2563eb" } as React.CSSProperties;
 
-export default function Home() {
+/** セクション見出し。ラベル＋短い罫線＋タイトル */
+function SectionHeading({
+  label,
+  title,
+  align = "left",
+  tone = "ink",
+}: {
+  label: string;
+  title: string;
+  align?: "left" | "center";
+  tone?: "ink" | "paper";
+}) {
+  const line = tone === "paper" ? "bg-white/30" : "bg-bp-ink/20";
+  const meta = tone === "paper" ? "text-bp-cyan" : "text-bp-mark";
+  const heading = tone === "paper" ? "text-white" : "text-bp-ink";
+  return (
+    <div className={align === "center" ? "text-center" : ""}>
+      <div
+        className={`flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] ${meta} ${
+          align === "center" ? "justify-center" : ""
+        }`}
+      >
+        <span className={`h-px w-8 ${line}`} />
+        {label}
+        <span className={`h-px w-8 ${line}`} />
+      </div>
+      <h2
+        className={`mt-4 font-display text-2xl font-black tracking-tight md:text-[2rem] ${heading}`}
+      >
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+/** 図面のディテール切り出しのような四隅のトンボ */
+function CornerTicks({ color = "border-bp-ink/25" }: { color?: string }) {
   return (
     <>
+      {["left-2 top-2 border-l border-t", "right-2 top-2 border-r border-t", "bottom-2 left-2 border-b border-l", "bottom-2 right-2 border-b border-r"].map(
+        (pos) => (
+          <span
+            key={pos}
+            aria-hidden="true"
+            className={`pointer-events-none absolute h-3 w-3 ${color} ${pos}`}
+          />
+        ),
+      )}
+    </>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="bg-bp-paper text-bp-ink">
       {/* Hero */}
       <Hero />
 
       {/* Mission */}
-      <section className="py-20 px-6">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+      <section className="px-6 py-24 md:px-10">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2">
           <div className="order-2 md:order-1">
-            <p className="text-blue-600 text-xs font-bold tracking-widest mb-4">
-              MISSION
-            </p>
-            <h2 className="text-xl md:text-2xl font-bold text-slate-900 leading-relaxed mb-5">
-              開発力で、お客様の「作りたい」を形にする。
-            </h2>
-            <p className="text-slate-600 leading-relaxed text-sm">
+            <SectionHeading
+              label="MISSION"
+              title="開発力で、お客様の「作りたい」を形にする。"
+            />
+            <p className="mt-6 text-sm leading-[1.95] text-bp-ink/75">
               Louviaは、システム開発・SES・Webサイト制作を軸に、
               お客様一社一社の課題に真摯に向き合い、最適なソリューションを提供します。
-              上流から下流まで一貫した開発経験を活かして、
+              要件定義から設計・開発・運用まで地続きで担い、
               小規模から中規模のプロジェクトまで柔軟に対応します。
             </p>
           </div>
           <div className="order-1 md:order-2">
-            <Image
-              src="/illustrations/web-development.svg"
-              alt="システム開発のイメージイラスト"
-              width={400}
-              height={317}
-              unoptimized
-              className="w-full max-w-sm mx-auto h-auto"
-              style={illustrationTint}
-            />
+            <div className="relative border border-bp-ink/15 bg-white/60 p-8">
+              <CornerTicks />
+              <Image
+                src="/illustrations/web-development.svg"
+                alt="システム開発のイメージイラスト"
+                width={400}
+                height={317}
+                unoptimized
+                className="mx-auto h-auto w-full max-w-sm"
+                style={illustrationTint}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Services overview */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-blue-600 text-xs font-bold tracking-widest text-center mb-3">
-            SERVICES
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 text-center mb-12">
-            サービス
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+      {/* Services */}
+      <section className="border-y border-bp-ink/10 bg-[#ece6d8] px-6 py-24 md:px-10">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading label="SERVICES" title="サービス" align="center" />
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
             {services.map((s) => (
               <div
                 key={s.title}
-                className="group bg-white rounded-xl p-8 shadow-sm border border-gray-100 hover:border-yellow-400 hover:shadow-md transition-all"
+                className="group relative border border-bp-ink/15 bg-bp-paper p-8 transition-colors hover:border-bp-mark"
               >
-                <div className="w-11 h-11 mb-5 text-blue-600 group-hover:text-blue-500 transition-colors">
+                <CornerTicks />
+                <div className="h-10 w-10 text-bp-cyan transition-colors group-hover:text-bp-mark">
                   {s.icon}
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-3">{s.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{s.description}</p>
+                <h3 className="mt-5 font-display text-lg font-bold text-bp-ink">
+                  {s.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-bp-ink/70">
+                  {s.description}
+                </p>
               </div>
             ))}
           </div>
-          <div className="text-center mt-10">
+          <div className="mt-10 text-center">
             <Link
               href="/services"
-              className="text-blue-600 font-bold hover:underline text-sm"
+              className="font-mono text-xs tracking-widest text-bp-mark underline-offset-4 hover:underline"
             >
               詳しく見る →
             </Link>
@@ -155,29 +208,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Works */}
-      <section className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-blue-600 text-xs font-bold tracking-widest text-center mb-3">
-            WORKS
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 text-center mb-4">
-            開発実績
-          </h2>
-          <p className="text-slate-600 text-sm text-center mb-12 max-w-xl mx-auto">
+      {/* Works — 図面のディテール切り出し */}
+      <section className="px-6 py-24 md:px-10">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading label="WORKS" title="開発実績" align="center" />
+          <p className="mx-auto mt-4 max-w-xl text-center text-sm text-bp-ink/65">
             様々な業界のシステム開発に参画してきました（守秘義務により詳細・企業名は伏せております）。
           </p>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="mt-14 grid gap-px overflow-hidden border border-bp-ink/15 bg-bp-ink/15 sm:grid-cols-2 lg:grid-cols-3">
             {works.map((w) => (
               <div
                 key={w.title}
-                className="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:border-yellow-400 transition-colors"
+                className="relative bg-bp-paper p-7 transition-colors hover:bg-white"
               >
-                <p className="text-xs text-blue-600 font-bold tracking-wide mb-2">
+                <span className="font-mono text-[11px] tracking-widest text-bp-cyan">
                   {w.category}
+                </span>
+                <h3 className="mt-3 font-display text-base font-bold text-bp-ink">
+                  {w.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-bp-ink/70">
+                  {w.description}
                 </p>
-                <h3 className="text-base font-bold text-slate-900 mb-2">{w.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{w.description}</p>
               </div>
             ))}
           </div>
@@ -185,21 +237,26 @@ export default function Home() {
       </section>
 
       {/* Strengths */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-blue-600 text-xs font-bold tracking-widest text-center mb-3">
-            STRENGTHS
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 text-center mb-12">
-            Louviaの強み
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
+      <section className="border-y border-bp-ink/10 bg-[#ece6d8] px-6 py-24 md:px-10">
+        <div className="mx-auto max-w-4xl">
+          <SectionHeading label="STRENGTHS" title="Louviaの強み" align="center" />
+          <div className="mt-14 grid gap-4 md:grid-cols-2">
             {strengths.map((item) => (
-              <div key={item.label} className="flex gap-4 p-6 bg-white rounded-xl">
-                <div className="w-1 bg-yellow-400 rounded-full flex-shrink-0" />
+              <div
+                key={item.label}
+                className="flex gap-4 border border-bp-ink/15 bg-bp-paper p-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mt-1.5 h-3 w-3 flex-shrink-0 border-l-2 border-t-2 border-bp-mark"
+                />
                 <div>
-                  <p className="text-xs text-slate-500 font-medium mb-1">{item.label}</p>
-                  <p className="text-sm font-medium text-slate-800">{item.value}</p>
+                  <p className="font-mono text-[11px] tracking-widest text-bp-ink/50">
+                    {item.label}
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-bp-ink/90">
+                    {item.value}
+                  </p>
                 </div>
               </div>
             ))}
@@ -208,17 +265,19 @@ export default function Home() {
       </section>
 
       {/* AI-Driven Development */}
-      <section className="py-20 px-6 bg-blue-950 text-white relative overflow-hidden">
-        <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl" />
-        <div className="absolute top-0 right-10 w-64 h-64 bg-yellow-400/10 rounded-full blur-3xl" />
-        <div className="relative max-w-4xl mx-auto text-center">
-          <p className="text-yellow-400 text-xs font-bold tracking-widest mb-4">
-            AI-DRIVEN DEVELOPMENT
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold mb-6">
-            AIを活用した、次世代の開発スタイル。
-          </h2>
-          <p className="text-blue-50/95 leading-relaxed max-w-2xl mx-auto">
+      <section className="relative overflow-hidden bg-bp-navy px-6 py-24 text-white md:px-10">
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-bp-cyan/15 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-4xl text-center">
+          <SectionHeading
+            label="AI-DRIVEN DEVELOPMENT"
+            title="AIを活用した、次世代の開発スタイル。"
+            align="center"
+            tone="paper"
+          />
+          <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-slate-300/95">
             LouviaはAIコーディングツールを積極的に開発プロセスへ取り入れ、
             スピードと品質を両立した開発を実現します。
             変化の速い技術トレンドをいち早く取り入れ、お客様に最適な形でご提供します。
@@ -227,56 +286,54 @@ export default function Home() {
       </section>
 
       {/* Team */}
-      <section className="py-20 px-6">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+      <section className="px-6 py-24 md:px-10">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2">
           <div>
-            <p className="text-blue-600 text-xs font-bold tracking-widest mb-3">
-              TEAM
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-6">
-              一人から、チームへ。
-            </h2>
-            <p className="text-slate-600 leading-relaxed text-sm">
-              現在は代表1名での運営ですが、案件の規模やご要望に応じて、
-              信頼できるフリーランスエンジニアと連携したチーム体制を組むことも可能です。
-              小さくスタートし、必要な分だけ柔軟にスケールできる。
-              それがLouviaの強みです。
+            <SectionHeading
+              label="TEAM"
+              title="必要な分だけ、チームを組む。"
+            />
+            <p className="mt-6 text-sm leading-[1.95] text-bp-ink/75">
+              案件の規模やご要望に応じて、信頼できるエンジニアと連携したチーム体制を編成します。
+              小さく始めて、必要な分だけスケールする。
+              固定費を抱え込まず、プロジェクトごとに最適な布陣を組めることがLouviaの強みです。
             </p>
           </div>
           <div>
-            <Image
-              src="/illustrations/team-collaboration.svg"
-              alt="チーム連携のイメージイラスト"
-              width={400}
-              height={215}
-              unoptimized
-              className="w-full max-w-sm mx-auto h-auto"
-              style={illustrationTint}
-            />
+            <div className="relative border border-bp-ink/15 bg-white/60 p-8">
+              <CornerTicks />
+              <Image
+                src="/illustrations/team-collaboration.svg"
+                alt="チーム連携のイメージイラスト"
+                width={400}
+                height={215}
+                unoptimized
+                className="mx-auto h-auto w-full max-w-sm"
+                style={illustrationTint}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-blue-600 text-xs font-bold tracking-widest text-center mb-3">
-            FLOW
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 text-center mb-14">
-            ご依頼の流れ
-          </h2>
-          <div className="grid md:grid-cols-4 gap-8">
-            {process.map((p, i) => (
-              <div key={p.step} className="relative">
-                <p className="text-3xl font-bold text-blue-200 mb-3">{p.step}</p>
-                <h3 className="text-base font-bold text-slate-900 mb-2">{p.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{p.description}</p>
-                {i < process.length - 1 && (
-                  <div className="hidden md:block absolute top-3 -right-4 text-blue-300">
-                    →
-                  </div>
-                )}
+      {/* Process — 工程の寸法線 */}
+      <section className="border-y border-bp-ink/10 bg-[#ece6d8] px-6 py-24 md:px-10">
+        <div className="mx-auto max-w-5xl">
+          <SectionHeading label="FLOW" title="ご依頼の流れ" align="center" />
+          <div className="mt-16 grid gap-8 md:grid-cols-4">
+            {process.map((p) => (
+              <div key={p.step} className="relative border-t-2 border-bp-cyan/50 pt-5">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-[5px] left-0 h-2 w-0.5 bg-bp-cyan"
+                />
+                <p className="font-mono text-2xl font-medium text-bp-mark">{p.step}</p>
+                <h3 className="mt-2 font-display text-base font-bold text-bp-ink">
+                  {p.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-bp-ink/70">
+                  {p.description}
+                </p>
               </div>
             ))}
           </div>
@@ -284,46 +341,64 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 px-6">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-blue-600 text-xs font-bold tracking-widest text-center mb-3">
-            FAQ
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 text-center mb-12">
-            よくあるご質問
-          </h2>
-          <div className="flex flex-col gap-3">
+      <section className="px-6 py-24 md:px-10">
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading label="FAQ" title="よくあるご質問" align="center" />
+          <div className="mt-12 flex flex-col gap-3">
             {faqs.map((f) => (
               <details
                 key={f.q}
-                className="group bg-gray-50 rounded-xl border border-gray-100 px-6 py-4"
+                className="group border border-bp-ink/15 bg-bp-paper px-6 py-4"
               >
-                <summary className="flex items-center justify-between cursor-pointer list-none font-medium text-slate-900 text-sm">
-                  {f.q}
-                  <span className="text-blue-600 ml-4 flex-shrink-0 transition-transform group-open:rotate-45">
+                <summary className="flex cursor-pointer list-none items-center gap-4 font-medium text-bp-ink">
+                  <span className="font-mono text-sm text-bp-cyan">Q</span>
+                  <span className="flex-1 text-sm">{f.q}</span>
+                  <span className="flex-shrink-0 font-mono text-bp-mark transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="text-slate-600 text-sm leading-relaxed mt-3">{f.a}</p>
+                <p className="mt-3 pl-7 text-sm leading-relaxed text-bp-ink/70">{f.a}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-yellow-400 text-blue-950 py-16 px-6 text-center">
-        <h2 className="text-2xl font-bold mb-4">まずはお気軽にご相談ください</h2>
-        <p className="text-blue-950/80 mb-8 text-sm">
-          システム開発・SES・Webサイト制作など、どんなことでもお問い合わせください。
-        </p>
-        <Link
-          href="/contact"
-          className="bg-blue-950 text-white font-bold px-8 py-3 rounded-md hover:bg-blue-900 transition-colors"
-        >
-          お問い合わせ
-        </Link>
+      {/* CTA — 図面のタイトルブロック */}
+      <section className="bg-bp-navy px-6 py-20 text-white md:px-10">
+        <div className="mx-auto max-w-4xl border border-bp-cyan/30">
+          <div className="grid sm:grid-cols-3">
+            <div className="border-bp-cyan/30 p-6 sm:border-r">
+              <p className="font-mono text-[10px] tracking-widest text-bp-cyan">PROJECT</p>
+              <p className="mt-2 text-sm font-medium">システム開発 / SES / Web制作</p>
+            </div>
+            <div className="border-t border-bp-cyan/30 p-6 sm:border-l-0 sm:border-t-0 sm:border-r">
+              <p className="font-mono text-[10px] tracking-widest text-bp-cyan">SCALE</p>
+              <p className="mt-2 text-sm font-medium">小規模 〜 中規模 / 相談・見積り無料</p>
+            </div>
+            <div className="border-t border-bp-cyan/30 p-6 sm:border-t-0">
+              <p className="font-mono text-[10px] tracking-widest text-bp-cyan">STATUS</p>
+              <p className="mt-2 text-sm font-medium">新規のご相談 受付中</p>
+            </div>
+          </div>
+          <div className="flex flex-col items-start gap-5 border-t border-bp-cyan/30 p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-display text-xl font-black">
+                まずはお気軽にご相談ください
+              </h2>
+              <p className="mt-2 text-sm text-slate-300">
+                システム開発・SES・Webサイト制作など、どんなことでもお問い合わせください。
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex flex-shrink-0 items-center gap-2 rounded-[3px] bg-bp-mark px-7 py-3.5 text-sm font-bold text-bp-navy transition-colors hover:bg-white"
+            >
+              お問い合わせ →
+            </Link>
+          </div>
+        </div>
       </section>
-    </>
+    </div>
   );
 }
