@@ -88,12 +88,13 @@ export default function Hero() {
           <div className="md:col-span-7">
             <h1
               className={enterClass(
-                "font-display text-[2.6rem] font-black leading-[1.14] tracking-tight md:text-[4rem]",
+                "font-display text-[1.7rem] font-black leading-[1.2] tracking-tight min-[400px]:text-[2rem] sm:text-[2.6rem] md:text-[3rem]",
               )}
               style={enter(0)}
             >
               技術で、
-              <br className="hidden sm:block" />
+              <br />
+              <span className="whitespace-nowrap">
               ビジネスを
               <span className="relative whitespace-nowrap">
                 <span className="relative z-10">前進</span>
@@ -106,6 +107,7 @@ export default function Hero() {
                 />
               </span>
               させる。
+              </span>
             </h1>
 
             <p
