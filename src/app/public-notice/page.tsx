@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 export const metadata: Metadata = {
   title: "電子公告",
   description: "Louvia株式会社の電子公告（決算公告等）を掲載しています。",
+  alternates: { canonical: "/public-notice" },
   robots: { index: false, follow: false },
 };
 

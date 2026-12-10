@@ -7,6 +7,7 @@ import { CornerTicks, TitleBlockCTA } from "@/components/Blueprint";
 export const metadata: Metadata = {
   title: "サービス",
   description: "Louviaのサービス一覧。システム開発・SES・Webサイト制作をご提供します。",
+  alternates: { canonical: "/services" },
 };
 
 const illustrationTint = { ["--primary-svg-color" as string]: "#2563eb" } as React.CSSProperties;

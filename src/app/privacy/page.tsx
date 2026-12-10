@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
   description: "Louviaにおける個人情報の取り扱いについて。",
+  alternates: { canonical: "/privacy" },
 };
 
 const sections = [

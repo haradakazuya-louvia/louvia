@@ -7,7 +7,9 @@ import { SectionHeading, CornerTicks, TitleBlockCTA } from "@/components/Bluepri
 
 export const metadata: Metadata = {
   title: "会社紹介",
-  description: "Louviaの会社概要・理念・代表プロフィールをご紹介します。",
+  description:
+    "Louvia（ルーヴィア）の会社概要・理念と、代表取締役 原田和弥のプロフィールをご紹介します。",
+  alternates: { canonical: "/about" },
 };
 
 const companyInfo = [
